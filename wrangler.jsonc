@@ -1,0 +1,54 @@
+{
+  // Cascavel Taxi 24h — site estatico + API de reservas (replicado do IET, banco proprio).
+  // IDs marcados PREENCHER sao recursos da conta Cloudflare do Willian, criados na fase de deploy.
+  "name": "cascavel-taxi-24h",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // Banco D1 PROPRIO do Cascavel (separado do IET). Criar com:
+  //   npx wrangler d1 create cascavel-reservas   -> cole o database_id aqui
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cascavel-reservas", "database_id": "31dace5a-6cb0-4916-ad7f-526e273d8d7f" }
+  ],
+  // Midia dos Stories (KV). Criar com: npx wrangler kv namespace create MIDIA
+  "kv_namespaces": [
+    { "binding": "MIDIA", "id": "1691810f094b49caa91121d2d2441180" }
+  ],
+  "send_email": [
+    { "name": "AVISOS", "destination_address": "atendimento@g7.taxi.br" }
+  ],
+  "ai": { "binding": "AI" },
+  "vars": {
+    "EMAIL_AVISOS": "atendimento@g7.taxi.br",
+    "EMAIL_REMETENTE": "reservas@cascaveltaxi24h.com.br",
+    "ADMIN_EMAILS": "atendimento@g7.taxi.br,williangirotoo@gmail.com",
+    // Cloudflare Access do painel /admin do Cascavel (criar politica propria):
+    "ACCESS_TEAM": "delicate-haze-fce5",
+    "ACCESS_AUD": "2b2766c48e77c709b0a4f14b272a1e47677ea81daa1435d89288caac87701a1e",
+    // Turnstile do Cascavel (criar site key propria) — vazio desliga o anti-bot:
+    "TURNSTILE_SITEKEY": "",
+    // Mesma conta InfinitePay do IET (confirmado). Vazio = pagamento online desligado.
+    "INFINITEPAY_HANDLE": "rede_transporte"
+  },
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "previews": {
+    "vars": {
+      "EMAIL_AVISOS": "atendimento@g7.taxi.br",
+      "EMAIL_REMETENTE": "reservas@cascaveltaxi24h.com.br",
+      "ADMIN_EMAILS": "atendimento@g7.taxi.br,williangirotoo@gmail.com",
+      "ACCESS_TEAM": "delicate-haze-fce5",
+      "ACCESS_AUD": "2b2766c48e77c709b0a4f14b272a1e47677ea81daa1435d89288caac87701a1e",
+      "TURNSTILE_SITEKEY": "",
+      "INFINITEPAY_HANDLE": "rede_transporte"
+    }
+  }
+}

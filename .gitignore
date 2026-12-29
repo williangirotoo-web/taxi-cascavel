@@ -1,0 +1,7 @@
+
+# Cowork/preview e secrets (não versionar)
+_cvl-preview.zip
+.dev.vars
+.wrangler/
+node_modules/
+.DS_Store

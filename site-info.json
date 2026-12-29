@@ -1,0 +1,19 @@
+{
+  "_como_usar": "Edite este arquivo e faça push. google: coloque a nota e o número de avaliações do Google (deixe nota null para esconder o selo). avisos: cada aviso aparece numa faixa no topo; para tirar, apague o aviso ou coloque ativo false.",
+  "google": {
+    "nota": null,
+    "avaliacoes": null,
+    "link": "https://www.google.com/search?q=T%C3%A1xi+Cascavel+24h"
+  },
+  "avisos": [
+    {
+      "ativo": true,
+      "estilo": "festa",
+      "de": "2026-12-27",
+      "ate": "2027-01-02",
+      "texto": "🎆 Feliz Ano Novo! Um 2027 cheio de boas viagens · Happy New Year! 🎆",
+      "texto_en": "🎆 Happy New Year! Wishing you a 2027 full of great trips · Feliz Ano Novo! 🎆",
+      "texto_es": "🎆 ¡Feliz Año Nuevo! Que 2027 esté lleno de buenos viajes · Happy New Year! 🎆"
+    }
+  ]
+}

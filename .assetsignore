@@ -1,0 +1,20 @@
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+CNAME
+node_modules
+*.py
+Claude outputs
+.DS_Store
+.wrangler
+src
+package.json
+package-lock.json
+.dev.vars
+tests
+migrations
+_cvl-preview.zip
+FASE-4-DEPLOY.md
+*.md
+*.zip
